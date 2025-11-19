@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Get Paid for Surveys — Quick Rewards</title>
+  <meta name="description" content="Take short surveys and earn gift cards. Join free and start completing offers today." />
+  <style>
+    :root{
+      --accent:#0b84f7;
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#f1f8ff 0%,var(--bg) 100%);}
+    .wrap{max-width:980px;margin:28px auto;padding:24px;}
+    header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+    .logo{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),#0072ff);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    .hero{display:flex;gap:28px;align-items:center;margin-top:18px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(12,30,60,0.06);flex:1;padding:20px}
+    .left{flex:1}
+    .right{width:360px;min-width:260px}
+    .points{display:flex;gap:12px;align-items:center;margin:10px 0}
+    .badge{background:#e8f4ff;padding:8px 12px;border-radius:999px;color:var(--accent);font-weight:600}
+    form{display:flex;flex-direction:column;gap:12px}
+    input[type="email"]{padding:12px 14px;border-radius:10px;border:1px solid #e6eefb;font-size:15px;outline:none}
+    .btn{background:var(--accent);color:white;padding:12px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer;font-size:15px}
+    .small{font-size:13px;color:var(--muted)}
+    ul.steps{padding-left:18px;margin:12px 0}
+    .feature-row{display:flex;gap:10px;align-items:center;margin:8px 0}
+    .mini{background:#f3f8ff;padding:8px 10px;border-radius:8px;font-weight:600;color:var(--accent)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .trust img{height:38px;opacity:0.92}
+    @media (max-width:820px){.hero{flex-direction:column}.right{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">UR</div>
+      <div>
+        <h1>Quick Rewards — Earn Gift Cards</h1>
+        <p class="lead">Short surveys & offers. Fast payouts. Free to join.</p>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="card left">
+        <div class="badge">Featured: $50 Gift Cards</div>
+
+        <h2 style="margin-top:12px">Complete short surveys — get rewarded</h2>
+        <p class="small">Earn points for surveys and offers. Redeem for gift cards (Amazon, Apple, PayPal) or cash. Start for free — takes less than 60 seconds.</p>
+
+        <div style="margin-top:10px">
+          <ul class="steps small">
+            <li>Sign up with your email</li>
+            <li>Complete tested surveys and offers</li>
+            <li>Redeem instantly for gift cards</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="feature-row">
+            <div class="mini">Fast</div>
+            <div class="small">Surveys from 1–10 minutes</div>
+          </div>
+          <div class="feature-row">
+            <div class="mini">Payout</div>
+            <div class="small">Gift cards & PayPal</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="trust">
+          <!-- Replace these images with your own or remove -->
+          <img alt="trust1" src="https://via.placeholder.com/120x38?text=PayPal" />
+          <img alt="trust2" src="https://via.placeholder.com/120x38?text=Amazon" />
+        </div>
+
+        <footer>
+          <div class="small">By joining you agree to our Terms & Privacy. Offers powered by third-party partners.</div>
+        </footer>
+      </div>
+
+      <div class="card right">
+        <h3 style="margin:0 0 8px">Join & Start Earning</h3>
+
+        <!-- Option A: POST to MailChimp or your list provider.
+             Replace form action with your provider's action URL.
+             Or change the JS below to redirect to affiliate link after submit. -->
+        <form id="leadForm" action="#" method="POST" onsubmit="return handleSubmit(event)">
+          <label class="small">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <label class="small">Zip code (optional)</label>
+          <input id="zip" name="zip" type="text" placeholder="12345" />
+
+          <button class="btn" type="submit">Get my offers</button>
+          <div id="status" class="small" style="opacity:.9;margin-top:6px"></div>
+        </form>
+
+        <hr style="margin:14px 0;border:0;border-top:1px solid #eef6ff"/>
+
+        <div class="small">Or continue directly:</div>
+        <a href="#" id="directGo" class="btn" style="display:block;text-align:center;margin-top:8px;background:#05b075">Open survey offers</a>
+
+        <p class="small" style="margin-top:10px">We never sell your email. You can unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- CONFIG: Replace these with your real values ---
+    const AFFILIATE_URL = "YOUR_AFFILIATE_LINK_OR_OFFER_PAGE"; // where user goes after signup
+    const THANK_YOU_URL = "YOUR_THANKYOU_PAGE_URL_OR_AFFILIATE"; // optional
+    // If using Mailchimp or other form provider, set FORM_ACTION and remove JS redirect behavior.
+    const FORM_ACTION = ""; // example: "https://xxxx.list-manage.com/subscribe/post?u=...&id=..."
+    // --------------------------------------------------
+
+    // If user wants direct open:
+    document.getElementById('directGo').addEventListener('click', function(e){
+      e.preventDefault();
+      if(AFFILIATE_URL && AFFILIATE_URL !== "YOUR_AFFILIATE_LINK_OR_OFFER_PAGE"){
+        window.open(AFFILIATE_URL, "_blank");
+      } else {
+        alert("Replace AFFILIATE_URL in the page code with your offer/affiliate link.");
+      }
+    });
+
+    // On form submit: basic client-side capture -> redirect
+    function handleSubmit(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const zip = document.getElementById('zip').value.trim();
+      const status = document.getElementById('status');
+
+      if(!email) { status.textContent = "Please enter a valid email."; return false; }
+
+      status.textContent = "Thanks — redirecting to your offers...";
+
+      // If you have a FORM_ACTION (Mailchimp), uncomment POST via fetch:
+      if(FORM_ACTION && FORM_ACTION.length > 10){
+        fetch(FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {"Content-Type":"application/x-www-form-urlencoded"},
+          body: `EMAIL=${encodeURIComponent(email)}&ZIP=${encodeURIComponent(zip)}`
+        }).finally(() => {
+          window.location.href = (THANK_YOU_URL && THANK_YOU_URL.length > 5) ? THANK_YOU_URL : AFFILIATE_URL;
+        });
+        return false;
+      }
+
+      // Otherwise: store locally (for demo) and redirect immediately.
+      try {
+        const leads = JSON.parse(localStorage.getItem('leads_v1')||'[]');
+        leads.push({email, zip, ts:new Date().toISOString()});
+        localStorage.setItem('leads_v1', JSON.stringify(leads));
+      } catch(err){ /* ignore */ }
+
+      // Redirect to affiliate/offers page:
+      if(AFFILIATE_URL && AFFILIATE_URL !== "YOUR_AFFILIATE_LINK_OR_OFFER_PAGE"){
+        window.location.href = AFFILIATE_URL;
+      } else {
+        // fallback: show a friendly message if no affiliate set
+        status.textContent = "Please edit the page code to set your affiliate/offer URL.";
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
